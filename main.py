@@ -69,40 +69,6 @@ def main() -> None:
     )
 
 
-# ── the claims above, checked ────────────────────────────────────────────────────
-
-# It finds the same window as re-adding every time, which is the only thing that matters.
-assert max_sum(VALUES, K) == naive_max_sum(VALUES, K)[0]
-
-# THE CLAIM: one add and one subtract per step, so the cost stops depending on k.
-assert additions(VALUES, K) < naive_max_sum(VALUES, K)[1]
-
-# AND THE HONEST EDGE OF IT. Two operations per step is not free: below k = 3 the trick
-# costs MORE than just re-adding, because re-adding a window of one or two is cheaper than
-# an add and a subtract. It breaks even at k = 2 and wins from k = 3 — which is the k the
-# reel uses, and the smallest one where there is anything to show.
-assert additions(VALUES, 1) > naive_max_sum(VALUES, 1)[1], 'at k=1 the trick loses'
-assert additions(VALUES, 2) == naive_max_sum(VALUES, 2)[1], 'at k=2 it breaks even'
-for _k in range(3, len(VALUES)):
-    assert additions(VALUES, _k) < naive_max_sum(VALUES, _k)[1], _k
-
-# And the other end: at k = n there is exactly one window and nothing to slide, so the
-# two are the same work again. The trick only exists in the middle.
-assert additions(VALUES, len(VALUES)) == naive_max_sum(VALUES, len(VALUES))[1]
-
-# It agrees with brute force at every window size, not just the reel's.
-for _k in range(1, len(VALUES) + 1):
-    assert max_sum(VALUES, _k) == naive_max_sum(VALUES, _k)[0], _k
-
-# Ties go to the earliest window: the update is `>` not `>=`.
-assert max_sum([5, 1, 5], 1) == [5]
-
-# Negatives work — the running total is arithmetic, not a maximum.
-assert max_sum([-5, -1, -9], 1) == [-1]
-assert max_sum([2, -8, 2, 2], 2) == [2, 2]
-
-# The whole array as one window.
-assert max_sum(VALUES, len(VALUES)) == VALUES
 
 if __name__ == '__main__':
     main()

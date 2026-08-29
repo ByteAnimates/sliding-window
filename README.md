@@ -7,6 +7,7 @@ The working code from the [@ByteAnimates](https://www.facebook.com/ByteAnimates)
 ```bash
 python3 sliding_window.py
 python3 main.py
+python3 test_sliding_window.py
 ```
 
 No dependencies. Python 3.9+.
@@ -30,6 +31,7 @@ def max_sum(a, k):
 | --- | --- |
 | `main.py` | run this — the demo, with real inputs and the claims asserted |
 | `sliding_window.py` | the reel snippet, generated from the episode |
+| `test_sliding_window.py` | the properties, checked — they survive a rewrite |
 
 ---
 
